@@ -123,6 +123,7 @@ dns:
   direct-nameserver: *a_chinaDNS
   direct-nameserver-follow-policy: true
   nameserver-policy:
+    '*': 'system'
     "rule-set:private": 'system'
     "rule-set:cn,apple_cn,microsoft_cn,games_cn": *a_chinaDNS
 
