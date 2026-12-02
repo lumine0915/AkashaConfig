@@ -210,6 +210,8 @@ rules:
   - RULE-SET,binance,Wallet
   - RULE-SET,okx,Wallet
   - RULE-SET,usd,Wallet
+  - RULE-SET,geolocation-!cn,默认代理
+  - RULE-SET,cn,DIRECT
 
   - RULE-SET,google_ip,Google
   - RULE-SET,apple_ip,Apple
@@ -217,10 +219,8 @@ rules:
   - RULE-SET,telegram_ip,默认代理
   - RULE-SET,twitter_ip,默认代理
   - RULE-SET,netflix_ip,Netflix
-
-  - RULE-SET,geolocation-!cn,默认代理
-  - RULE-SET,cn,DIRECT
   - RULE-SET,cn_ip,DIRECT
+
   - MATCH,漏网之鱼
 
 # 规则集通用配置
@@ -255,6 +255,8 @@ rule-providers:
   binance: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/binance.mrs'}
   okx: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/okx.mrs'}
   usd: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-cryptocurrency.mrs'}
+  geolocation-!cn: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/geolocation-!cn.mrs'}
+  cn: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.mrs'}
 
   private_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/private.mrs'}
   google_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/google.mrs'}
@@ -263,7 +265,4 @@ rule-providers:
   telegram_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/telegram.mrs'}
   twitter_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/twitter.mrs'}
   netflix_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/netflix.mrs'}
-
-  geolocation-!cn: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/geolocation-!cn.mrs'}
-  cn: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.mrs'}
   cn_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/cn.mrs'}
