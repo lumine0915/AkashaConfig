@@ -23,7 +23,8 @@
 请在DNS配置下增加如下条目：
 
 ```yaml
-proxy-server-nameserver-policy: {订阅的私人DNS配置}
+proxy-server-nameserver-policy:
+  订阅的私人DNS配置, 格式同 nameserver-policy
 ```
 
 订阅的私人DNS配置一般在订阅YAML的`nameserver-policy`中。添加时注意缩进。
