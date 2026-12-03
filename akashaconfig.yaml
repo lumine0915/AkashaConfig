@@ -55,7 +55,7 @@ find-process-mode: strict
 external-controller: 127.0.0.1:9090
 secret: "akashaterminal"
 external-ui: ui
-external-ui-url: 'https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip'
+external-ui-url: 'https://github.com/MetaCubeX/yacd/archive/gh-pages.zip'
 
 # 配置存储
 profile:
