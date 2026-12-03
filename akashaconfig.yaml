@@ -10,14 +10,14 @@ proxy-providers:
     <<: *a_provider
     url: 'ProviderURL'
     override:
-      additional-prefix: '[P1] '
+      additional-prefix: "[P1] "
 
   # 以下是第二个订阅的示例, 注意名称不能重复
   # Provider2:
   #   <<: *a_provider
   #   url: 'ProviderURL'
   #   override:
-  #     additional-prefix: '[P2] '
+  #     additional-prefix: "[P2] "
 
 # 自定义代理节点
 proxies:
@@ -83,12 +83,12 @@ sniffer:
     QUIC:
       ports: [443, 8443]
   skip-domain:
-    - "Mijia Cloud"
-    - "+.push.apple.com"
-    - "dlg.io.mi.com"
-    - "+.miwifi.com"
-    - "+.oray.com"
-    - "+.sunlogin.net"
+    - Mijia Cloud
+    - +.push.apple.com
+    - dlg.io.mi.com
+    - +.miwifi.com
+    - +.oray.com
+    - +.sunlogin.net
 
 # Hosts
 hosts:
@@ -150,17 +150,17 @@ proxy-groups:
   - {name: 默认代理, type: select, proxies: *a_base, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Proxy.svg'}
   - {name: YouTube, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/YouTube.svg'}
   - {name: Google, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Google.svg'}
-  - {name: AI, type: select, default-selected: '美国', proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/AI.svg'}
+  - {name: AI, type: select, default-selected: 美国, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/AI.svg'}
   - {name: Microsoft, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Microsoft.svg'}
   - {name: Apple, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Apple(2).svg'}
   - {name: Meta, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Meta.svg'}
   - {name: Games, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Game.svg'}
   - {name: Emby, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Emby.svg'}
-  - {name: TikTok, type: select, default-selected: '日本', proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/TikTok.svg'}
+  - {name: TikTok, type: select, default-selected: 日本, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/TikTok.svg'}
   - {name: Netflix, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Netflix.svg'}
   - {name: Spotify, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Spotify.svg'}
-  - {name: Wallet, type: select, default-selected: '日本', proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Cryptocurrency.svg'}
-  - {name: FCM, type: select, default-selected: 'DIRECT', proxies: *a_switch, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/FCM.svg'}
+  - {name: Wallet, type: select, default-selected: 日本, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Cryptocurrency.svg'}
+  - {name: FCM, type: select, default-selected: DIRECT, proxies: *a_switch, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/FCM.svg'}
   - {name: 漏网之鱼, type: select, proxies: *a_switch, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Final.svg'}
 
   # 以下是地区分组
