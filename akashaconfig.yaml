@@ -229,7 +229,7 @@ a_domain: &a_domain {type: http, interval: 86400, behavior: domain, format: mrs}
 
 # 规则集
 rule-providers:
-  fakeip-filter: {<<: *a_domain, url: 'https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs'}
+  fakeip-filter: {<<: *a_domain, url: 'https://raw.githubusercontent.com/appshubcc/bett-rules/refs/heads/meta/geo/geosite/fakeip-filter.mrs'}
   private: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/private.mrs'}
   googlefcm: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/googlefcm.mrs'}
   youtube: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/youtube.mrs'}
