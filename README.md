@@ -24,7 +24,7 @@
 
 ```yaml
 proxy-server-nameserver-policy:
-  订阅的私人DNS配置, 格式同 nameserver-policy
+  'example.com': '223.5.5.5'
 ```
 
 订阅的私人DNS配置一般在订阅YAML的`nameserver-policy`中。添加时注意缩进。
