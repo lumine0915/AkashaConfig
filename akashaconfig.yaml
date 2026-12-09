@@ -153,6 +153,8 @@ proxy-groups:
   - {name: AI, type: select, default-selected: 美国, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/AI.svg'}
   - {name: Microsoft, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Microsoft.svg'}
   - {name: Apple, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Apple(2).svg'}
+  - {name: Telegram, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Telegram.svg'}
+  - {name: X, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/X.svg'}
   - {name: Meta, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Meta.svg'}
   - {name: Games, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Game.svg'}
   - {name: Emby, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Emby.svg'}
@@ -197,8 +199,8 @@ rules:
   - RULE-SET,github,默认代理
   - RULE-SET,microsoft,Microsoft
   - RULE-SET,apple,Apple
-  - RULE-SET,telegram,默认代理
-  - RULE-SET,twitter,默认代理
+  - RULE-SET,telegram,Telegram
+  - RULE-SET,twitter,X
   - RULE-SET,steam,Games
   - RULE-SET,epic,Games
   - RULE-SET,games_!cn,Games
@@ -216,8 +218,8 @@ rules:
   - RULE-SET,google_ip,Google
   - RULE-SET,apple_ip,Apple
   - RULE-SET,meta_ip,Meta
-  - RULE-SET,telegram_ip,默认代理
-  - RULE-SET,twitter_ip,默认代理
+  - RULE-SET,telegram_ip,Telegram
+  - RULE-SET,twitter_ip,X
   - RULE-SET,netflix_ip,Netflix
   - RULE-SET,cn_ip,DIRECT
 
