@@ -153,9 +153,9 @@ proxy-groups:
   - {name: AI, type: select, default-selected: 美国, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/AI.svg'}
   - {name: Microsoft, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Microsoft.svg'}
   - {name: Apple, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Apple(2).svg'}
-  - {name: Telegram, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Telegram.svg'}
   - {name: X, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/X.svg'}
   - {name: Meta, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Meta.svg'}
+  - {name: Telegram, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Telegram.svg'}
   - {name: Games, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Game.svg'}
   - {name: Emby, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Emby.svg'}
   - {name: TikTok, type: select, default-selected: 日本, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/TikTok.svg'}
