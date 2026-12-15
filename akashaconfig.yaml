@@ -2,19 +2,19 @@
 # 请在 proxy-providers 中添加订阅链接, 或在 proxies 中添加自定义节点
 
 # 订阅通用配置
-a_provider: &a_provider {type: http, interval: 86400, proxy: DIRECT, health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 600, lazy: true}, exclude-type: "direct|reject|rematch", exclude-filter: '(?i)(群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|地址|电报|频道|无法|说明|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|优惠|福利|邀请|好友|失联|选择|剩余|公益|发布|DIZTNA|通路|登录|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|过滤|⚠️|@|t\.me\/\+|\bexpire\b|\bhttps?:\/\/|\.com|\btraffic\b)'}
+provider_base: &provider_base {type: http, interval: 86400, proxy: DIRECT, health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 600, lazy: true}, exclude-type: "direct|reject|rematch", exclude-filter: '(?i)(群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|地址|电报|频道|无法|说明|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|优惠|福利|邀请|好友|失联|选择|剩余|公益|发布|DIZTNA|通路|登录|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|过滤|⚠️|@|t\.me\/\+|\bexpire\b|\bhttps?:\/\/|\.com|\btraffic\b)'}
 
 # 订阅
 proxy-providers:
   Provider1:
-    <<: *a_provider
+    <<: *provider_base
     url: 'ProviderURL'
     override:
       additional-prefix: "[P1] "
 
   # 以下是第二个订阅的示例, 注意名称不能重复
   # Provider2:
-  #   <<: *a_provider
+  #   <<: *provider_base
   #   url: 'ProviderURL'
   #   override:
   #     additional-prefix: "[P2] "
@@ -99,9 +99,9 @@ hosts:
   services.googleapis.cn: services.googleapis.com
 
 # DNS通用配置
-a_defaultDNS: &a_defaultDNS ['119.29.29.29', '223.5.5.5']
-a_chinaDNS: &a_chinaDNS ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query']
-a_foreignDNS: &a_foreignDNS ['https://dns.google/dns-query#默认代理', 'https://cloudflare-dns.com/dns-query#默认代理']
+default_DNS: &default_DNS ['119.29.29.29', '223.5.5.5']
+china_DNS: &china_DNS ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query']
+foreign_DNS: &foreign_DNS ['https://dns.google/dns-query#默认代理', 'https://cloudflare-dns.com/dns-query#默认代理']
 
 # DNS
 dns:
@@ -117,70 +117,70 @@ dns:
     - rule-set:fakeip-filter
     - rule-set:googlefcm
     - rule-set:cn
-  default-nameserver: *a_defaultDNS
-  nameserver: *a_foreignDNS
-  proxy-server-nameserver: *a_chinaDNS
-  direct-nameserver: *a_chinaDNS
+  default-nameserver: *default_DNS
+  nameserver: *foreign_DNS
+  proxy-server-nameserver: *china_DNS
+  direct-nameserver: *china_DNS
   direct-nameserver-follow-policy: true
   nameserver-policy:
     '*': 'system'
     "rule-set:private": 'system'
-    "rule-set:cn,apple_cn,microsoft_cn,games_cn": *a_chinaDNS
+    "rule-set:cn,apple_cn,microsoft_cn,games_cn": *china_DNS
 
 # 策略组通用配置
-a_url-test: &a_url-test {type: url-test, include-all: true, exclude-type: "direct", url: 'https://www.gstatic.com/generate_204', interval: 600, tolerance: 50, empty-fallback: REJECT, hidden: true, lazy: true}
-a_select: &a_select {type: select, include-all: true, exclude-type: "direct", empty-fallback: REJECT}
+url-test_base: &url-test_base {type: url-test, include-all: true, exclude-type: "direct", url: 'https://www.gstatic.com/generate_204', interval: 600, tolerance: 50, empty-fallback: REJECT, hidden: true, lazy: true}
+select_base: &select_base {type: select, include-all: true, exclude-type: "direct", empty-fallback: REJECT}
 
-a_base: &a_base [香港, 台湾, 日本, 新加坡, 美国, 其他地区, 高倍率, 低倍率, 全球自动, 全球手动, DIRECT]
-a_oversea: &a_oversea [默认代理, 香港, 台湾, 日本, 新加坡, 美国, 其他地区, 高倍率, 低倍率, 全球自动, 全球手动, DIRECT]
-a_switch: &a_switch [默认代理, DIRECT]
+default_group: &default_group [香港, 台湾, 日本, 新加坡, 美国, 其他地区, 高倍率, 低倍率, 全球自动, 全球手动, DIRECT]
+oversea_group: &oversea_group [默认代理, 香港, 台湾, 日本, 新加坡, 美国, 其他地区, 高倍率, 低倍率, 全球自动, 全球手动, DIRECT]
+switch_group: &switch_group [默认代理, DIRECT]
 
 # 地区筛选正则, 如果相应分组没有筛选到对应的国家, 请根据自己节点名字调整筛选关键字
-a_filterHK: &a_filterHK '(?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong)'
-a_filterTW: &a_filterTW '(?i)(🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)'
-a_filterJP: &a_filterJP '(?i)(🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan)'
-a_filterSG: &a_filterSG '(?i)(🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore)'
-a_filterUS: &a_filterUS '(?i)(🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states)'
-a_filterOT: &a_filterOT '(?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong|🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan|🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states|🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore|🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)'
-a_filterHI: &a_filterHI '^(?i).*(?<![0-9.])(x(1\.[5-9]\d*|[2-9](\.\d+)?|10(\.0+)?)|(1\.[5-9]\d*|[2-9](\.\d+)?|10(\.0+)?|高级)x).*$'
-a_filterLO: &a_filterLO '^(?i).*(0\.01|0\.[1-8]|下载|实验).*$'
+filter_HK: &filter_HK '(?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong)'
+filter_TW: &filter_TW '(?i)(🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)'
+filter_JP: &filter_JP '(?i)(🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan)'
+filter_SG: &filter_SG '(?i)(🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore)'
+filter_US: &filter_US '(?i)(🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states)'
+filter_OT: &filter_OT '(?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong|🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan|🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states|🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore|🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)'
+filter_HI: &filter_HI '^(?i).*(?<![0-9.])(x(1\.[5-9]\d*|[2-9](\.\d+)?|10(\.0+)?)|(1\.[5-9]\d*|[2-9](\.\d+)?|10(\.0+)?|高级)x).*$'
+filter_LO: &filter_LO '^(?i).*(0\.01|0\.[1-8]|下载|实验).*$'
 
 # 策略组
 proxy-groups:
-  - {name: 默认代理, type: select, proxies: *a_base, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Proxy.svg'}
-  - {name: YouTube, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/YouTube.svg'}
-  - {name: Google, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Google.svg'}
-  - {name: AI, type: select, default-selected: 美国, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/AI.svg'}
-  - {name: Microsoft, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Microsoft.svg'}
-  - {name: Apple, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Apple(2).svg'}
-  - {name: X, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/X.svg'}
-  - {name: Meta, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Meta.svg'}
-  - {name: Telegram, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Telegram.svg'}
-  - {name: Games, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Game.svg'}
-  - {name: Emby, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Emby.svg'}
-  - {name: TikTok, type: select, default-selected: 日本, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/TikTok.svg'}
-  - {name: Netflix, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Netflix.svg'}
-  - {name: Spotify, type: select, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Spotify.svg'}
-  - {name: Wallet, type: select, default-selected: 日本, proxies: *a_oversea, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Cryptocurrency.svg'}
-  - {name: FCM, type: select, default-selected: DIRECT, proxies: *a_switch, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/FCM.svg'}
-  - {name: 漏网之鱼, type: select, proxies: *a_switch, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Final.svg'}
+  - {name: 默认代理, type: select, proxies: *default_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Proxy.svg'}
+  - {name: YouTube, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/YouTube.svg'}
+  - {name: Google, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Google.svg'}
+  - {name: AI, type: select, default-selected: 美国, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/AI.svg'}
+  - {name: Microsoft, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Microsoft.svg'}
+  - {name: Apple, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Apple(2).svg'}
+  - {name: X, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/X.svg'}
+  - {name: Meta, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Meta.svg'}
+  - {name: Telegram, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Telegram.svg'}
+  - {name: Games, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Game.svg'}
+  - {name: Emby, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Emby.svg'}
+  - {name: TikTok, type: select, default-selected: 日本, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/TikTok.svg'}
+  - {name: Netflix, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Netflix.svg'}
+  - {name: Spotify, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Spotify.svg'}
+  - {name: Wallet, type: select, default-selected: 日本, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Cryptocurrency.svg'}
+  - {name: FCM, type: select, default-selected: DIRECT, proxies: *switch_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/FCM.svg'}
+  - {name: 漏网之鱼, type: select, proxies: *switch_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Final.svg'}
 
   # 以下是地区分组
-  - {name: 香港, <<: *a_select, filter: *a_filterHK, proxies: [香港自动], icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/Hong_Kong.svg'}
-  - {name: 香港自动, <<: *a_url-test, filter: *a_filterHK}
-  - {name: 台湾, <<: *a_select, filter: *a_filterTW, proxies: [台湾自动], icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/China_Taiwan.svg'}
-  - {name: 台湾自动, <<: *a_url-test, filter: *a_filterTW}
-  - {name: 日本, <<: *a_select, filter: *a_filterJP, proxies: [日本自动], icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/Japan.svg'}
-  - {name: 日本自动, <<: *a_url-test, filter: *a_filterJP}
-  - {name: 新加坡, <<: *a_select, filter: *a_filterSG, proxies: [新加坡自动], icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/Singapore.svg'}
-  - {name: 新加坡自动, <<: *a_url-test, filter: *a_filterSG}
-  - {name: 美国, <<: *a_select, filter: *a_filterUS, proxies: [美国自动], icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/United_States.svg'}
-  - {name: 美国自动, <<: *a_url-test, filter: *a_filterUS}
-  - {name: 其他地区, <<: *a_select, exclude-filter: *a_filterOT, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/WorldMap.svg'}
-  - {name: 高倍率, <<: *a_select, filter: *a_filterHI, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/VIP.svg'}
-  - {name: 低倍率, <<: *a_select, filter: *a_filterLO, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Available(1).svg'}
-  - {name: 全球自动, <<: *a_url-test, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Auto.svg'}
-  - {name: 全球手动, <<: *a_select, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Global.svg'}
+  - {name: 香港, <<: *select_base, filter: *filter_HK, proxies: [香港自动], icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/Hong_Kong.svg'}
+  - {name: 香港自动, <<: *url-test_base, filter: *filter_HK}
+  - {name: 台湾, <<: *select_base, filter: *filter_TW, proxies: [台湾自动], icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/China_Taiwan.svg'}
+  - {name: 台湾自动, <<: *url-test_base, filter: *filter_TW}
+  - {name: 日本, <<: *select_base, filter: *filter_JP, proxies: [日本自动], icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/Japan.svg'}
+  - {name: 日本自动, <<: *url-test_base, filter: *filter_JP}
+  - {name: 新加坡, <<: *select_base, filter: *filter_SG, proxies: [新加坡自动], icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/Singapore.svg'}
+  - {name: 新加坡自动, <<: *url-test_base, filter: *filter_SG}
+  - {name: 美国, <<: *select_base, filter: *filter_US, proxies: [美国自动], icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/United_States.svg'}
+  - {name: 美国自动, <<: *url-test_base, filter: *filter_US}
+  - {name: 其他地区, <<: *select_base, exclude-filter: *filter_OT, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/WorldMap.svg'}
+  - {name: 高倍率, <<: *select_base, filter: *filter_HI, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/VIP.svg'}
+  - {name: 低倍率, <<: *select_base, filter: *filter_LO, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Available(1).svg'}
+  - {name: 全球自动, <<: *url-test_base, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Auto.svg'}
+  - {name: 全球手动, <<: *select_base, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Global.svg'}
 
 # 路由规则
 rules:
@@ -217,7 +217,7 @@ rules:
 
   - RULE-SET,google_ip,Google
   - RULE-SET,apple_ip,Apple
-  - RULE-SET,meta_ip,Meta
+  - RULE-SET,metip_mrs,Meta
   - RULE-SET,telegram_ip,Telegram
   - RULE-SET,twitter_ip,X
   - RULE-SET,netflix_ip,Netflix
@@ -226,45 +226,45 @@ rules:
   - MATCH,漏网之鱼
 
 # 规则集通用配置
-a_ip: &a_ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
-a_domain: &a_domain {type: http, interval: 86400, behavior: domain, format: mrs}
+ip_mrs: &ip_mrs {type: http, interval: 86400, behavior: ipcidr, format: mrs}
+domain_mrs: &domain_mrs {type: http, interval: 86400, behavior: domain, format: mrs}
 
 # 规则集
 rule-providers:
-  fakeip-filter: {<<: *a_domain, url: 'https://raw.githubusercontent.com/appshubcc/bett-rules/refs/heads/meta/geo/geosite/fakeip-filter.mrs'}
-  private: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/private.mrs'}
-  googlefcm: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/googlefcm.mrs'}
-  youtube: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/youtube.mrs'}
-  google: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/google.mrs'}
-  meta: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/meta.mrs'}
-  ai: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-ai-!cn.mrs'}
-  github: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/github.mrs'}
-  microsoft_cn: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/microsoft@cn.mrs'}
-  microsoft: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/microsoft.mrs'}
-  apple_cn: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple@cn.mrs'}
-  apple: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/apple.mrs'}
-  twitter: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/twitter.mrs'}
-  telegram: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/telegram.mrs'}
-  games_cn: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games@cn.mrs'}
-  steam: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam.mrs'}
-  epic: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/epicgames.mrs'}
-  games_!cn: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games-!cn.mrs'}
-  emby: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-emby.mrs'}
-  tiktok: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/tiktok.mrs'}
-  netflix: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/netflix.mrs'}
-  spotify: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/spotify.mrs'}
-  paypal: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/paypal.mrs'}
-  binance: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/binance.mrs'}
-  okx: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/okx.mrs'}
-  usd: {<<: *a_domain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-cryptocurrency.mrs'}
-  geolocation-!cn: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/geolocation-!cn.mrs'}
-  cn: {<<: *a_domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.mrs'}
+  fakeip-filter: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/appshubcc/bett-rules/refs/heads/meta/geo/geosite/fakeip-filter.mrs'}
+  private: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/private.mrs'}
+  googlefcm: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/googlefcm.mrs'}
+  youtube: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/youtube.mrs'}
+  google: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/google.mrs'}
+  meta: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/meta.mrs'}
+  ai: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-ai-!cn.mrs'}
+  github: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/github.mrs'}
+  microsoft_cn: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/microsoft@cn.mrs'}
+  microsoft: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/microsoft.mrs'}
+  apple_cn: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple@cn.mrs'}
+  apple: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/apple.mrs'}
+  twitter: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/twitter.mrs'}
+  telegram: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/telegram.mrs'}
+  games_cn: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games@cn.mrs'}
+  steam: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam.mrs'}
+  epic: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/epicgames.mrs'}
+  games_!cn: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games-!cn.mrs'}
+  emby: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-emby.mrs'}
+  tiktok: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/tiktok.mrs'}
+  netflix: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/netflix.mrs'}
+  spotify: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/spotify.mrs'}
+  paypal: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/paypal.mrs'}
+  binance: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/binance.mrs'}
+  okx: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/okx.mrs'}
+  usd: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-cryptocurrency.mrs'}
+  geolocation-!cn: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/geolocation-!cn.mrs'}
+  cn: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.mrs'}
 
-  private_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/private.mrs'}
-  google_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/google.mrs'}
-  apple_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/apple.mrs'}
-  meta_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/facebook.mrs'}
-  telegram_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/telegram.mrs'}
-  twitter_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/twitter.mrs'}
-  netflix_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/netflix.mrs'}
-  cn_ip: {<<: *a_ip, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/cn.mrs'}
+  private_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/private.mrs'}
+  google_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/google.mrs'}
+  apple_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/apple.mrs'}
+  metip_mrs: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/facebook.mrs'}
+  telegram_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/telegram.mrs'}
+  twitter_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/twitter.mrs'}
+  netflix_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/netflix.mrs'}
+  cn_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/cn.mrs'}
