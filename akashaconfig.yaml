@@ -8,14 +8,14 @@ provider_base: &provider_base {type: http, interval: 86400, proxy: DIRECT, healt
 proxy-providers:
   Provider1:
     <<: *provider_base
-    url: 'ProviderURL'
+    url: 'subscription_url'
     override:
       additional-prefix: "[P1] "
 
   # 以下是第二个订阅的示例, 注意名称不能重复
   # Provider2:
   #   <<: *provider_base
-  #   url: 'ProviderURL'
+  #   url: 'subscription_url'
   #   override:
   #     additional-prefix: "[P2] "
 
