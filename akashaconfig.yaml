@@ -217,7 +217,7 @@ rules:
 
   - RULE-SET,google_ip,Google
   - RULE-SET,apple_ip,Apple
-  - RULE-SET,metip_mrs,Meta
+  - RULE-SET,meta_ip,Meta
   - RULE-SET,telegram_ip,Telegram
   - RULE-SET,twitter_ip,X
   - RULE-SET,netflix_ip,Netflix
@@ -263,7 +263,7 @@ rule-providers:
   private_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/private.mrs'}
   google_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/google.mrs'}
   apple_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/apple.mrs'}
-  metip_mrs: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/facebook.mrs'}
+  meta_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/facebook.mrs'}
   telegram_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/telegram.mrs'}
   twitter_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo-lite/geoip/twitter.mrs'}
   netflix_ip: {<<: *ip_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/netflix.mrs'}
