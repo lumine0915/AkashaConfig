@@ -128,7 +128,7 @@ dns:
     "rule-set:cn,apple_cn,microsoft_cn,games_cn": *china_DNS
 
 # 策略组通用配置
-url-test_base: &url-test_base {type: url-test, include-all: true, exclude-type: "direct", url: 'https://www.gstatic.com/generate_204', interval: 600, tolerance: 50, empty-fallback: REJECT, hidden: true, lazy: true}
+url-test_base: &url-test_base {type: url-test, include-all: true, exclude-type: "direct", url: 'https://www.gstatic.com/generate_204', interval: 600, tolerance: 30, empty-fallback: REJECT, hidden: true, lazy: true}
 select_base: &select_base {type: select, include-all: true, exclude-type: "direct", empty-fallback: REJECT}
 
 default_group: &default_group [香港, 台湾, 日本, 新加坡, 美国, 其他地区, 高倍率, 低倍率, 全球自动, 全球手动, DIRECT]
