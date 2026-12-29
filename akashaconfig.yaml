@@ -207,7 +207,7 @@ rules:
   - RULE-SET,netflix,Netflix
   - RULE-SET,spotify,Spotify
   - RULE-SET,paypal,Wallet
-  - RULE-SET,usd,Wallet
+  - RULE-SET,crypto,Wallet
   - RULE-SET,geolocation-!cn,默认代理
   - RULE-SET,cn,DIRECT
 
@@ -248,7 +248,7 @@ rule-providers:
   netflix: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/netflix.mrs'}
   spotify: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/spotify.mrs'}
   paypal: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/paypal.mrs'}
-  usd: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-cryptocurrency.mrs'}
+  crypto: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-cryptocurrency.mrs'}
   geolocation-!cn: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/geolocation-!cn.mrs'}
   cn: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.mrs'}
 
