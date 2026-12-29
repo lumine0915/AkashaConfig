@@ -36,7 +36,7 @@ mixed-port: 7890
 allow-lan: true
 bind-address: "*"
 authentication:
-  - "Akasha:Void"
+  - "Lumine:Akasha"
 skip-auth-prefixes:
   - 127.0.0.1/8
   - ::1/128
