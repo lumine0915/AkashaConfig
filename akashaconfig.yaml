@@ -201,16 +201,12 @@ rules:
   - RULE-SET,apple,Apple
   - RULE-SET,telegram,Telegram
   - RULE-SET,twitter,X
-  - RULE-SET,steam,Games
-  - RULE-SET,epic,Games
   - RULE-SET,games_!cn,Games
   - RULE-SET,emby,Emby
   - RULE-SET,tiktok,TikTok
   - RULE-SET,netflix,Netflix
   - RULE-SET,spotify,Spotify
   - RULE-SET,paypal,Wallet
-  - RULE-SET,binance,Wallet
-  - RULE-SET,okx,Wallet
   - RULE-SET,usd,Wallet
   - RULE-SET,geolocation-!cn,默认代理
   - RULE-SET,cn,DIRECT
@@ -246,16 +242,12 @@ rule-providers:
   twitter: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/twitter.mrs'}
   telegram: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/telegram.mrs'}
   games_cn: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games@cn.mrs'}
-  steam: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam.mrs'}
-  epic: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/epicgames.mrs'}
   games_!cn: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-games-!cn.mrs'}
   emby: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-emby.mrs'}
   tiktok: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/tiktok.mrs'}
   netflix: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/netflix.mrs'}
   spotify: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/spotify.mrs'}
   paypal: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/paypal.mrs'}
-  binance: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/binance.mrs'}
-  okx: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/okx.mrs'}
   usd: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-cryptocurrency.mrs'}
   geolocation-!cn: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/geolocation-!cn.mrs'}
   cn: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.mrs'}
