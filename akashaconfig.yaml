@@ -161,8 +161,6 @@ proxy-groups:
   - {name: TikTok, type: select, default-selected: 日本, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/TikTok.svg'}
   - {name: Netflix, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Netflix.svg'}
   - {name: Spotify, type: select, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Spotify.svg'}
-  - {name: PayPal, type: select, default-selected: 美国, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/PayPal.svg'}
-  - {name: Crypto, type: select, default-selected: 日本, proxies: *oversea_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Cryptocurrency.svg'}
   - {name: FCM, type: select, default-selected: DIRECT, proxies: *switch_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/FCM.svg'}
   - {name: 漏网之鱼, type: select, proxies: *switch_group, icon: 'https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Final.svg'}
 
@@ -207,8 +205,6 @@ rules:
   - RULE-SET,tiktok,TikTok
   - RULE-SET,netflix,Netflix
   - RULE-SET,spotify,Spotify
-  - RULE-SET,paypal,PayPal
-  - RULE-SET,crypto,Crypto
   - RULE-SET,geolocation-!cn,默认代理
   - RULE-SET,cn,DIRECT
 
@@ -248,8 +244,6 @@ rule-providers:
   tiktok: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/tiktok.mrs'}
   netflix: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/netflix.mrs'}
   spotify: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/spotify.mrs'}
-  paypal: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/paypal.mrs'}
-  crypto: {<<: *domain_mrs, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-cryptocurrency.mrs'}
   geolocation-!cn: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/geolocation-!cn.mrs'}
   cn: {<<: *domain_mrs, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.mrs'}
 
